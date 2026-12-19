@@ -1,7 +1,6 @@
+
 import { useState } from 'react';
-
 import clsx from 'clsx';
-
 import s from './ApartmentPhoto.module.css';
 
 interface ApartmentPhotoProps {
@@ -11,26 +10,22 @@ interface ApartmentPhotoProps {
   placeholderClassName?: string;
 }
 
-/**
- * Фото квартиры с запасным вариантом: если ссылки нет
- * или изображение не загрузилось, показываем заглушку.
- */
 export function ApartmentPhoto({
   src,
   alt,
   className,
   placeholderClassName,
 }: ApartmentPhotoProps) {
-  const [failedSrc, setFailedSrc] =
-    useState<string | null>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
-  if (!src || failedSrc === src) {
+  const imageSrc = src.startsWith('http')
+    ? src
+    : `${import.meta.env.BASE_URL}${src.replace(/^\/+/, '')}`;
+
+  if (!src || failedSrc === imageSrc) {
     return (
       <div
-        className={clsx(
-          s.placeholder,
-          placeholderClassName,
-        )}
+        className={clsx(s.placeholder, placeholderClassName)}
         role="img"
         aria-label={alt}
       >
@@ -41,11 +36,11 @@ export function ApartmentPhoto({
 
   return (
     <img
-      src={src}
+      src={imageSrc}
       alt={alt}
       className={className}
       loading="lazy"
-      onError={() => setFailedSrc(src)}
+      onError={() => setFailedSrc(imageSrc)}
     />
   );
 }
