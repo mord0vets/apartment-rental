@@ -23,7 +23,7 @@ const apartment: ApartmentCardData = {
   image: '/images/apartments/apartment-01.jpg',
   parking: true,
   description: 'Уютная квартира рядом с центром.',
-  status: 'available',
+  status: 'AVAILABLE',
 };
 
 const booking = {
