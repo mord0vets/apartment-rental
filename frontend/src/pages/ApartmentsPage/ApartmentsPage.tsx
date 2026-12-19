@@ -359,7 +359,7 @@ export function ApartmentsPage({
 
             <div className={s.heroPhoto}>
               <img
-                src="/images/hero/catalog-hero.jpg"
+                src={`${import.meta.env.BASE_URL}images/hero/catalog-hero.jpg`}
                 alt="Современная квартира DomRent"
               />
 
