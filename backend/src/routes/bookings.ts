@@ -118,8 +118,19 @@ const bookingsRoutes: FastifyPluginAsyncTypebox = async (app) => {
         })
         if (overlap) throw conflict('Квартира уже забронирована на выбранные даты.')
 
+        //return tx.booking.create({
+          //data: { apartmentId, userId: req.userId, startDate: start, endDate: end, guests },
+        //})
+
         return tx.booking.create({
-          data: { apartmentId, userId: req.userId, startDate: start, endDate: end, guests },
+          data: {
+            apartmentId,
+            userId: req.userId,
+            startDate: start,
+            endDate: end,
+            guests,
+            status: 'CONFIRMED',
+          },
         })
       })
 

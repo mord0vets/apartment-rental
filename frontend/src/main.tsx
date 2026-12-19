@@ -7,7 +7,7 @@ import './index.css';
 import { AuthProvider } from '@/context/AuthContext';
 
 async function bootstrap() {
-  if (import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true') {
+  if (import.meta.env.DEV && false) {
     const { worker } =
       await import('./mocks/browser');
 
