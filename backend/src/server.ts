@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import { inspect } from 'node:util'
 
 type BuildApp = typeof import('./app.js').buildApp

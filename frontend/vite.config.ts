@@ -22,10 +22,21 @@ export default defineConfig({
       },
     },
   },
-  test: {
+    test: {
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/tests/setup.ts',
     css: true,
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html'],
+      reportsDirectory: './coverage',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: [
+        'src/tests/**',
+        'src/**/*.test.{ts,tsx}',
+        'src/**/*.d.ts',
+      ],
+    },
   },
 });

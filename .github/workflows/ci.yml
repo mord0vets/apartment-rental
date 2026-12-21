@@ -1,4 +1,4 @@
-
+﻿
 name: CI/CD
 
 on:
@@ -72,6 +72,10 @@ jobs:
         working-directory: backend
         run: npx prisma generate
 
+      - name: Run backend tests
+        working-directory: backend
+        run: npm run test:run
+
       - name: Build backend
         working-directory: backend
         run: npm run build
@@ -94,3 +98,15 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  render-deploy:
+    name: Deploy backend to Render
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [frontend, backend]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Render deployment
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK_URL"

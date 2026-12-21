@@ -8,6 +8,7 @@
  * Демо-пользователи: ivan@example.com / anna@example.com, пароль 12345678.
  * Не запускайте на реальных данных — пароли общеизвестны.
  */
+import 'dotenv/config'
 import { PrismaClient } from '../generated/prisma/client.js'
 import { hashPassword } from '../utils/password.js'
 import { apartments } from './apartments.js'
